@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DevCon Character Card</title>
+  <link rel="icon" href="/assets/gdg-logo-color.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Google+Sans+Code:wght@400;500&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    /* GDG 브랜드 컬러 */
+    :root {
+      --blue-500: #4285f4;   --green-500: #34a853;   --yellow-600: #f9ab00;   --red-500: #ea4335;
+      --halftone-blue: #57caff; --halftone-green: #5cdb6d; --halftone-yellow: #ffd427; --halftone-red: #ff7daf;
+      --pastel-blue: #c3ecf6;   --pastel-green: #ccf6c5;   --pastel-yellow: #ffe7a5;   --pastel-red: #f8d8d8;
+      --off-white: #f0f0f0;
+      --black-02: #1e1e1e;
+
+      --surface: #2a2a2a;
+      --line: rgb(240 240 240 / 0.16);
+      --muted: rgb(240 240 240 / 0.62);
+
+      /* THEME 환경변수로 전환 */
+      --accent: var(--blue-500);
+      --accent-soft: var(--halftone-blue);
+      --on-accent: #fff;
+
+      --font: 'Google Sans', 'Noto Sans KR', system-ui, sans-serif;
+      --mono: 'Google Sans Code', 'Noto Sans KR', ui-monospace, monospace;
+    }
+    :root[data-theme='green']  { --accent: var(--green-500);  --accent-soft: var(--halftone-green); }
+    :root[data-theme='yellow'] { --accent: var(--yellow-600); --accent-soft: var(--halftone-yellow); --on-accent: var(--black-02); }
+    :root[data-theme='red']    { --accent: var(--red-500);    --accent-soft: var(--halftone-red); }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: var(--font);
+      background: var(--black-02);
+      color: var(--off-white);
+      display: flex;
+      justify-content: center;
+      padding: 40px 16px 48px;
+      -webkit-font-smoothing: antialiased;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+    main { width: 100%; max-width: 400px; }
+
+    header { display: flex; flex-direction: column; align-items: center; margin-bottom: 28px; }
+    .devcon { width: 240px; }
+    .logo { display: block; width: 100%; height: auto; overflow: visible; }
+    .logo-word { font-family: var(--font); font-weight: 700; font-size: 64px; letter-spacing: -1px; fill: #fff; }
+    .logo-pill { font-family: var(--font); font-weight: 700; font-size: 19px; letter-spacing: -0.2px; fill: #2f2f2f; }
+    .glyphs {
+      margin: 18px -6px 6px 0; /* letter-spacing 끝 여백 보정 */
+      font-family: var(--mono);
+      font-size: 20px;
+      font-weight: 500;
+      letter-spacing: 6px;
+      user-select: none;
+    }
+    header p { margin: 0; color: var(--muted); font-size: 15px; text-align: center; }
+
+    form { display: grid; gap: 10px; margin-bottom: 32px; }
+    input {
+      font: inherit;
+      font-size: 16px;
+      padding: 14px 18px;
+      border-radius: 14px;
+      border: 1.5px solid var(--line);
+      background: transparent;
+      color: var(--off-white);
+      outline: none;
+      transition: border-color 0.15s;
+    }
+    input::placeholder { color: rgb(240 240 240 / 0.4); }
+    input:focus { border-color: var(--accent); }
+    button {
+      font: inherit;
+      font-size: 16px;
+      font-weight: 500;
+      padding: 14px 24px;
+      border: none;
+      border-radius: 999px;
+      background: var(--accent);
+      color: var(--on-accent);
+      cursor: pointer;
+      transition: filter 0.15s, transform 0.1s;
+    }
+    button:hover { filter: brightness(1.08); }
+    button:active { transform: scale(0.98); }
+    button:disabled { opacity: 0.6; cursor: wait; }
+
+    .card {
+      --tab-w: 92px; --tab-h: 40px;   /* 왼쪽 위 노치 */
+      --foot-w: 214px; --foot-h: 54px; /* 오른쪽 아래 노치 */
+      position: relative;
+      display: none;
+      padding: calc(var(--tab-h) + 22px) 24px calc(var(--foot-h) + 20px);
+      animation: pop 0.45s cubic-bezier(.2,.9,.3,1.2);
+    }
+    .card.show { display: block; }
+    @keyframes pop { from { transform: translateY(8px) scale(0.97); opacity: 0; } to { transform: none; opacity: 1; } }
+    .frame { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+    .frame path { fill: var(--surface); stroke: var(--accent); stroke-width: 1.5; }
+
+    .tab {
+      position: absolute; top: 0; left: 0;
+      width: var(--tab-w); height: var(--tab-h);
+      display: flex; align-items: center; gap: 6px; padding-left: 2px;
+    }
+    .tab i { width: 22px; height: 22px; border: 1.5px solid var(--accent); border-radius: 50%; display: block; }
+
+    .foot {
+      position: absolute; right: 0; bottom: 0;
+      width: var(--foot-w); height: var(--foot-h);
+      display: flex; align-items: center; justify-content: flex-end; gap: 10px;
+      padding-top: 8px;
+    }
+    .foot img { width: 38px; height: auto; display: block; }
+    .foot div { line-height: 1.25; }
+    .foot b { display: block; font-size: 13px; font-weight: 500; white-space: nowrap; }
+    .foot small { display: block; font-size: 11px; color: var(--accent); font-weight: 500; }
+
+    .card-top { position: relative; display: flex; gap: 16px; align-items: center; margin-bottom: 22px; }
+    .emoji {
+      font-size: 40px;
+      width: 68px; height: 68px;
+      display: grid; place-items: center;
+      border-radius: 18px;
+      background: color-mix(in srgb, var(--accent) 22%, transparent);
+      flex-shrink: 0;
+    }
+    .title { color: var(--accent-soft); font-size: 13px; font-weight: 500; margin-bottom: 2px; }
+    .name { font-size: 26px; font-weight: 700; line-height: 1.15; letter-spacing: -0.3px; }
+    .class { color: var(--muted); font-size: 14px; margin-top: 2px; }
+
+    .stats { position: relative; display: grid; gap: 11px; margin-bottom: 6px; }
+    .stat { display: grid; grid-template-columns: 82px 1fr 30px; gap: 10px; align-items: center; font-size: 13px; }
+    .stat span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .bar { height: 8px; background: rgb(240 240 240 / 0.1); border-radius: 999px; overflow: hidden; }
+    .bar > div { height: 100%; width: 0; background: var(--accent); border-radius: 999px; transition: width 0.9s cubic-bezier(.2,.8,.2,1); }
+    .stat b { text-align: right; font-family: var(--mono); font-weight: 500; }
+
+    .box { position: relative; border-top: 1px dashed var(--line); padding-top: 14px; margin-top: 16px; }
+    .label { font-family: var(--mono); font-size: 11px; color: var(--accent-soft); letter-spacing: 1.5px; margin-bottom: 4px; }
+    .box div:last-child { font-size: 15px; line-height: 1.5; }
+    .warn {
+      position: relative;
+      margin-top: 16px; padding: 10px 12px;
+      border-radius: 10px;
+      background: color-mix(in srgb, var(--yellow-600) 14%, transparent);
+      color: var(--pastel-yellow);
+      font-size: 12px; line-height: 1.5;
+    }
+    .warn:empty { display: none; }
+
+    .save { display: none; width: 100%; margin-top: 16px; background: transparent; color: var(--off-white); border: 1.5px solid var(--line); }
+    .save.show { display: flex; justify-content: center; }
+
+    footer {
+      margin-top: 28px;
+      text-align: center;
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+    footer span { color: var(--accent-soft); }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="devcon">
+        <svg class="logo" viewBox="0 0 346.7 99.1764" role="img" aria-label="DevCon Cloud Run 핸즈온" xmlns="http://www.w3.org/2000/svg">
+          <path d="M1.89781 58.332H5.96115C7.40987 58.332 8.5831 59.5092 8.5831 60.9628V85.1555C8.5831 92.421 14.4518 98.3094 21.693 98.3094H32.1784C32.7589 98.3094 33.2263 97.838 33.2263 97.258V82.4976C33.2263 81.9152 32.7565 81.4463 32.1784 81.4463H24.1305C22.6818 81.4463 21.5085 80.2691 21.5085 78.8155V20.3438C21.5085 18.8903 22.6818 17.7131 24.1305 17.7131H32.1784C32.7589 17.7131 33.2263 17.2417 33.2263 16.6618V1.90132C33.2263 1.3189 32.7565 0.85 32.1784 0.85H21.693C14.4518 0.85 8.5831 6.73838 8.5831 14.0038V38.1793C8.5831 39.6329 7.40987 40.81 5.96115 40.81H1.89781C1.31733 40.81 0.85 41.2814 0.85 41.8614V57.2783C0.85 57.8607 1.31979 58.3296 1.89781 58.3296V58.332Z" fill="#F9AB00" stroke-width="1.7" stroke-miterlimit="10" stroke="#1E1E1E"/>
+          <path d="M344.802 40.8273H340.739C339.29 40.8273 338.117 39.6501 338.117 38.1966V14.0038C338.117 6.73838 332.248 0.85 325.007 0.85H314.522C313.941 0.85 313.474 1.32137 313.474 1.90132V16.6618C313.474 17.2442 313.944 17.7131 314.522 17.7131H322.57C324.018 17.7131 325.191 18.8903 325.191 20.3439V78.8155C325.191 80.2691 324.018 81.4463 322.57 81.4463H314.522C313.941 81.4463 313.474 81.9176 313.474 82.4976V97.258C313.474 97.8405 313.944 98.3094 314.522 98.3094H325.007C332.248 98.3094 338.117 92.421 338.117 85.1555V60.9801C338.117 59.5265 339.29 58.3493 340.739 58.3493H344.802C345.383 58.3493 345.85 57.878 345.85 57.298V41.8811C345.85 41.2987 345.38 40.8298 344.802 40.8298V40.8273Z" fill="#F9AB00" stroke-width="1.7" stroke-miterlimit="10" stroke="#1E1E1E"/>
+          <path d="M280.378 62.7944H65.3217C55.4193 62.7944 47.3917 70.7485 47.3917 80.5604C47.3917 90.3723 55.4193 98.3264 65.3217 98.3264H280.378C290.28 98.3264 298.308 90.3723 298.308 80.5604C298.308 70.7485 290.28 62.7944 280.378 62.7944Z" fill="white" stroke-width="1.7" stroke-linejoin="round" stroke="#1E1E1E"/>
+          <text class="logo-word" x="173.3" y="49.4" text-anchor="middle">DevCon</text>
+          <text class="logo-pill" x="172.9" y="87" text-anchor="middle">Cloud Run 핸즈온</text>
+        </svg>
+      </div>
+      <div class="glyphs" aria-hidden="true">
+        <span style="color:var(--blue-500)">{</span><span style="color:var(--red-500)">}</span><span style="color:var(--yellow-600)">/</span><span style="color:var(--green-500)">/</span><span style="color:var(--halftone-red)">;</span>
+      </div>
+      <p>Gemini가 만들어 주는 나만의 개발자 캐릭터 카드</p>
+    </header>
+
+    <form id="form">
+      <input id="name" placeholder="이름 또는 닉네임" maxlength="30" autocomplete="off" required />
+      <input id="interests" placeholder="관심사 (예: Flutter, 쿠버네티스, 커피)" maxlength="100" autocomplete="off" />
+      <button id="submit" type="submit">카드 뽑기</button>
+    </form>
+
+    <section class="card" id="card">
+      <svg class="frame" aria-hidden="true"><path id="frame-path" /></svg>
+      <div class="tab" aria-hidden="true"><i></i><i></i><i></i></div>
+
+      <div class="card-top">
+        <div class="emoji" id="c-emoji"></div>
+        <div>
+          <div class="title" id="c-title"></div>
+          <div class="name" id="c-name"></div>
+          <div class="class" id="c-class"></div>
+        </div>
+      </div>
+      <div class="stats" id="c-stats"></div>
+      <div class="box">
+        <div class="label">SKILL</div>
+        <div id="c-skill"></div>
+      </div>
+      <div class="box">
+        <div class="label">MOTTO</div>
+        <div id="c-motto"></div>
+      </div>
+      <div class="warn" id="c-warn"></div>
+
+      <div class="foot">
+        <img src="/assets/gdg-logo-color.svg" alt="" />
+        <div>
+          <b>Google Developer Group</b>
+          <small>DevCon · Cloud Run</small>
+        </div>
+      </div>
+    </section>
+    <button class="save" id="save" type="button" disabled>📸 스토리 이미지로 저장</button>
+
+    <footer id="info"></footer>
+  </main>
+
+  <script src="/assets/story.js"></script>
+  <script>
+    const $ = (id) => document.getElementById(id);
+
+    // 카드 테두리: 왼쪽 위, 오른쪽 아래가 파인 GDG 템플릿 형태
+    function framePath(w, h, tw, th, bw, bh, r) {
+      const s = 0.75; // stroke 두께의 절반
+      const L = s, T = s, R = w - s, B = h - s;
+      return [
+        `M ${tw + r} ${T}`,
+        `H ${R - r}`, `A ${r} ${r} 0 0 1 ${R} ${T + r}`,
+        `V ${B - bh - r}`, `A ${r} ${r} 0 0 1 ${R - r} ${B - bh}`,
+        `H ${R - bw + r}`, `A ${r} ${r} 0 0 0 ${R - bw} ${B - bh + r}`,
+        `V ${B - r}`, `A ${r} ${r} 0 0 1 ${R - bw - r} ${B}`,
+        `H ${L + r}`, `A ${r} ${r} 0 0 1 ${L} ${B - r}`,
+        `V ${th + r}`, `A ${r} ${r} 0 0 1 ${L + r} ${th}`,
+        `H ${tw - r}`, `A ${r} ${r} 0 0 0 ${tw} ${th - r}`,
+        `V ${T + r}`, `A ${r} ${r} 0 0 1 ${tw + r} ${T}`,
+        'Z',
+      ].join(' ');
+    }
+    const card = $('card');
+    function drawFrame() {
+      const { width: w, height: h } = card.getBoundingClientRect();
+      if (!w || !h) return;
+      const css = getComputedStyle(card);
+      const px = (v) => parseFloat(css.getPropertyValue(v));
+      $('frame-path').setAttribute(
+        'd',
+        framePath(w, h, px('--tab-w'), px('--tab-h'), px('--foot-w'), px('--foot-h'), 14),
+      );
+    }
+    new ResizeObserver(drawFrame).observe(card);
+
+    fetch('/api/info')
+      .then((r) => r.json())
+      .then((info) => {
+        document.documentElement.dataset.theme = info.theme;
+        const footer = $('info');
+        for (const [label, value] of [['service', info.service], ['revision', info.revision]]) {
+          const div = document.createElement('div');
+          const span = document.createElement('span');
+          span.textContent = value;
+          div.append(label + ' ', span);
+          footer.append(div);
+        }
+      })
+      .catch(() => {});
+
+    $('form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = $('submit');
+      btn.disabled = true;
+      btn.textContent = 'Gemini가 고민 중…';
+      try {
+        const res = await fetch('/api/card', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name: $('name').value, interests: $('interests').value }),
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || '요청 실패');
+        render(data);
+      } catch (err) {
+        alert(err.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '다시 뽑기';
+      }
+    });
+
+    let story;
+    $('save').addEventListener('click', async () => {
+      try {
+        await DevConStory.save(await story);
+      } catch {
+        alert('이미지를 만들지 못했어요. 화면을 캡처해 주세요.');
+      }
+    });
+
+    function render({ name, card: c, source, error }) {
+      $('c-emoji').textContent = c.emoji;
+      $('c-title').textContent = c.title;
+      $('c-name').textContent = name;
+      $('c-class').textContent = c.className;
+      $('c-skill').textContent = c.skill;
+      $('c-motto').textContent = '“' + c.motto + '”';
+      $('c-warn').textContent = source === 'fallback'
+        ? '⚠️ Gemini 연결 실패로 기본 카드를 보여줘요 — ' + error
+        : '';
+
+      const stats = $('c-stats');
+      stats.innerHTML = '';
+      const fills = [];
+      for (const s of c.stats) {
+        const row = document.createElement('div');
+        row.className = 'stat';
+        const label = document.createElement('span');
+        label.textContent = s.name;
+        const bar = document.createElement('div');
+        bar.className = 'bar';
+        const fill = document.createElement('div');
+        bar.append(fill);
+        const value = document.createElement('b');
+        value.textContent = s.value;
+        row.append(label, bar, value);
+        stats.append(row);
+        fills.push([fill, s.value]);
+      }
+
+      card.classList.remove('show');
+      void card.offsetWidth;
+      card.classList.add('show');
+      drawFrame();
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        for (const [fill, v] of fills) fill.style.width = v + '%';
+      }));
+      card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+      const save = $('save');
+      save.classList.add('show');
+      save.disabled = true;
+      story = DevConStory.prepare({
+        name, card: c, pill: 'Cloud Run 핸즈온', foot: 'DevCon · Cloud Run', logoSrc: '/assets/gdg-logo-color.svg',
+      });
+      story.finally(() => { save.disabled = false; }).catch(() => {});
+    }
+  </script>
+</body>
+</html>

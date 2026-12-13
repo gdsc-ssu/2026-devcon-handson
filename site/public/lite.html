@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ko" data-theme="yellow">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!-- connect-src: API 키는 Gemini API로만 전송 가능 -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; connect-src https://generativelanguage.googleapis.com; base-uri 'none'; form-action 'none'" />
+  <meta name="referrer" content="no-referrer" />
+  <title>DevCon Gemini Lite</title>
+  <link rel="icon" href="assets/gdg-logo-color.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Google+Sans+Code:wght@400;500&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/brand.css" />
+</head>
+<body>
+  <main>
+    <a class="back" href="./">← 처음으로</a>
+    <header>
+      <div class="devcon">
+        <svg class="logo" viewBox="0 0 346.7 99.1764" role="img" aria-label="DevCon Gemini API 핸즈온" xmlns="http://www.w3.org/2000/svg">
+          <path d="M1.89781 58.332H5.96115C7.40987 58.332 8.5831 59.5092 8.5831 60.9628V85.1555C8.5831 92.421 14.4518 98.3094 21.693 98.3094H32.1784C32.7589 98.3094 33.2263 97.838 33.2263 97.258V82.4976C33.2263 81.9152 32.7565 81.4463 32.1784 81.4463H24.1305C22.6818 81.4463 21.5085 80.2691 21.5085 78.8155V20.3438C21.5085 18.8903 22.6818 17.7131 24.1305 17.7131H32.1784C32.7589 17.7131 33.2263 17.2417 33.2263 16.6618V1.90132C33.2263 1.3189 32.7565 0.85 32.1784 0.85H21.693C14.4518 0.85 8.5831 6.73838 8.5831 14.0038V38.1793C8.5831 39.6329 7.40987 40.81 5.96115 40.81H1.89781C1.31733 40.81 0.85 41.2814 0.85 41.8614V57.2783C0.85 57.8607 1.31979 58.3296 1.89781 58.3296V58.332Z" fill="#F9AB00" stroke-width="1.7" stroke-miterlimit="10" stroke="#1E1E1E"/>
+          <path d="M344.802 40.8273H340.739C339.29 40.8273 338.117 39.6501 338.117 38.1966V14.0038C338.117 6.73838 332.248 0.85 325.007 0.85H314.522C313.941 0.85 313.474 1.32137 313.474 1.90132V16.6618C313.474 17.2442 313.944 17.7131 314.522 17.7131H322.57C324.018 17.7131 325.191 18.8903 325.191 20.3439V78.8155C325.191 80.2691 324.018 81.4463 322.57 81.4463H314.522C313.941 81.4463 313.474 81.9176 313.474 82.4976V97.258C313.474 97.8405 313.944 98.3094 314.522 98.3094H325.007C332.248 98.3094 338.117 92.421 338.117 85.1555V60.9801C338.117 59.5265 339.29 58.3493 340.739 58.3493H344.802C345.383 58.3493 345.85 57.878 345.85 57.298V41.8811C345.85 41.2987 345.38 40.8298 344.802 40.8298V40.8273Z" fill="#F9AB00" stroke-width="1.7" stroke-miterlimit="10" stroke="#1E1E1E"/>
+          <path d="M280.378 62.7944H65.3217C55.4193 62.7944 47.3917 70.7485 47.3917 80.5604C47.3917 90.3723 55.4193 98.3264 65.3217 98.3264H280.378C290.28 98.3264 298.308 90.3723 298.308 80.5604C298.308 70.7485 290.28 62.7944 280.378 62.7944Z" fill="white" stroke-width="1.7" stroke-linejoin="round" stroke="#1E1E1E"/>
+          <text class="logo-word" x="173.3" y="49.4" text-anchor="middle">DevCon</text>
+          <text class="logo-pill" x="172.9" y="87" text-anchor="middle">Gemini API 핸즈온</text>
+        </svg>
+      </div>
+      <div class="glyphs" aria-hidden="true"><span class="c-blue">{</span><span class="c-red">}</span><span class="c-yellow">/</span><span class="c-green">/</span><span class="c-pink">;</span></div>
+      <p>크레딧 프로젝트에서 만든 API 키로<br />Gemini를 직접 호출해 봐요</p>
+    </header>
+
+    <ol class="steps">
+      <li class="step">
+        <span class="num yellow">1</span>
+        <div>
+          <h2>API 키 만들기</h2>
+          <ul>
+            <li>Google AI Studio에서 <b>Create API key</b>를 누르세요.</li>
+            <li>프로젝트는 <b>방금 만든 <code>devcon-…</code> 프로젝트</b>를 고르세요. 목록에 없으면 <b>Import project</b>로 불러오면 돼요.</li>
+          </ul>
+          <a class="btn small" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">AI Studio 열기 ↗</a>
+          <p class="note">💡 크레딧 결제 계정이 연결된 프로젝트의 키라서, 호출 비용은 크레딧에서 차감돼요.</p>
+        </div>
+      </li>
+      <li class="step">
+        <span class="num green">2</span>
+        <div>
+          <h2>키 붙여넣고 카드 뽑기</h2>
+          <p>만든 키를 복사해서 아래에 붙여넣으세요.</p>
+        </div>
+      </li>
+    </ol>
+
+    <form id="form" autocomplete="off">
+      <label class="field">Gemini API 키
+        <input id="key" type="password" placeholder="AIza…" required spellcheck="false" autocapitalize="off" />
+      </label>
+      <p class="note safe">🔒 키는 이 브라우저에서 Google Gemini API로만 직접 전송되고, 어디에도 저장되지 않아요. 페이지를 닫으면 사라져요.</p>
+      <input id="name" placeholder="이름 또는 닉네임" maxlength="30" required />
+      <input id="interests" placeholder="관심사 (예: Flutter, 쿠버네티스, 커피)" maxlength="100" />
+      <label class="field">세계관
+        <select id="style">
+          <option>판타지 RPG</option>
+          <option>조선시대 무협지</option>
+          <option>우주 SF 함대</option>
+          <option>K-드라마 등장인물</option>
+          <option>사이버펑크 해커</option>
+        </select>
+      </label>
+      <button id="submit" type="submit">카드 뽑기</button>
+      <div class="error" id="error" role="alert"></div>
+    </form>
+
+    <section class="card" id="card">
+      <svg class="frame" aria-hidden="true"><path id="frame-path" /></svg>
+      <div class="tab" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="card-top">
+        <div class="emoji" id="c-emoji"></div>
+        <div>
+          <div class="title" id="c-title"></div>
+          <div class="name" id="c-name"></div>
+          <div class="class" id="c-class"></div>
+        </div>
+      </div>
+      <div class="stats" id="c-stats"></div>
+      <div class="box"><div class="label">SKILL</div><div id="c-skill"></div></div>
+      <div class="box"><div class="label">MOTTO</div><div id="c-motto"></div></div>
+      <div class="foot">
+        <img src="assets/gdg-logo-color.svg" alt="" />
+        <div>
+          <b>Google Developer Group</b>
+          <small>DevCon · Gemini API</small>
+        </div>
+      </div>
+    </section>
+    <button class="save hidden" id="save" type="button" disabled>📸 스토리 이미지로 저장</button>
+
+    <ol class="steps hidden" id="after">
+      <li class="step">
+        <span class="num blue">3</span>
+        <div>
+          <h2>다 놀았다면 정리하기</h2>
+          <p>키가 남아 있으면 유출됐을 때 크레딧이 깎일 수 있어요. 둘 중 하나는 꼭 해 주세요.</p>
+          <ul>
+            <li><a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">AI Studio</a>에서 방금 만든 키 삭제</li>
+            <li>또는 <a href="https://console.cloud.google.com/iam-admin/settings" target="_blank" rel="noopener">프로젝트 설정</a>에서 <b>종료(Shut down)</b>로 프로젝트째 삭제 (가장 깔끔)</li>
+          </ul>
+          <p>시간이 더 있다면 <a href="./">Full 코스</a>에서 <b>API 키 없이</b> 내 서버를 배포해 보세요! 🚀</p>
+        </div>
+      </li>
+    </ol>
+
+    <footer id="model"></footer>
+  </main>
+  <script src="assets/story.js"></script>
+  <script src="lite.js"></script>
+</body>
+</html>
