@@ -7,6 +7,8 @@ Google Cloud에 직접 배포해 보는 핸즈온입니다.
 
 ## 시작 전에
 
+안내 페이지: https://2026-devcon.gdgocsoongsil.com
+
 1. **DevCon 크레딧 등록** (부스에서 안내하는 링크, 개인 Gmail 계정 권장)
 2. 크레딧을 등록한 결제 계정으로 **실습용 새 프로젝트** 만들기
 
@@ -16,7 +18,7 @@ Google Cloud에 직접 배포해 보는 핸즈온입니다.
 
 | 코스 | 시간 | 내용 |
 |---|---|---|
-| **Lite** | 약 5분 | 내 프로젝트에서 Gemini API 키를 만들고, 부스 웹페이지에서 그 키로 카드 생성 |
+| **Lite** | 약 5분 | 내 프로젝트에서 Gemini API 키를 만들고, [Lite 페이지](https://2026-devcon.gdgocsoongsil.com/lite.html)에서 그 키로 카드 생성 |
 | **Full** | 약 15분 | Cloud Shell에서 명령어 두 줄로 Cloud Run에 배포하고, API 키 없이 Vertex AI Gemini 호출 |
 
 Full 코스는 위의 **Open in Cloud Shell** 버튼을 누르면 오른쪽에 튜토리얼이 열립니다.

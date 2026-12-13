@@ -1,5 +1,5 @@
 // 캐릭터 카드를 인스타 스토리 크기(1080x1920) PNG로 그린다.
-// 안내 페이지 저장소의 public/assets/story.js와 같은 파일. 수정 시 함께 바꿀 것.
+// 2026-devcon-handson-site 저장소의 public/assets/story.js와 같은 파일. 수정 시 함께 바꿀 것.
 (() => {
   const W = 1080;
   const H = 1920;
