@@ -44,7 +44,6 @@ public/         카드 UI
 setup.sh        결제 계정 확인, API 활성화, 배포 준비
 cleanup.sh      프로젝트 삭제 또는 실습 리소스만 삭제
 tutorial.md     Cloud Shell 튜토리얼
-site/           안내 페이지와 Lite 코스 (정적 사이트)
 ```
 
 ## 로컬에서 실행
