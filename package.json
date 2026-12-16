@@ -2,7 +2,7 @@
   "name": "gdg-cloudrun-handson",
   "version": "1.0.0",
   "private": true,
-  "description": "GDG 부스 핸즈온: Gemini 개발자 캐릭터 카드를 Cloud Run에 배포하기",
+  "description": "GDG 부스 핸즈온: Gemini 신년운세를 Cloud Run에 배포하기",
   "type": "module",
   "engines": {
     "node": ">=22 <25"

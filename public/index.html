@@ -3,11 +3,12 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>DevCon Character Card</title>
+  <title>DevCon 신년운세</title>
   <link rel="icon" href="/assets/gdg-logo-color.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Google+Sans+Code:wght@400;500&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@700&text=%E7%94%B2%E4%B9%99%E4%B8%99%E4%B8%81%E6%88%8A%E5%B7%B1%E5%BA%9A%E8%BE%9B%E5%A3%AC%E7%99%B8%E5%AD%90%E4%B8%91%E5%AF%85%E5%8D%AF%E8%BE%B0%E5%B7%B3%E5%8D%88%E6%9C%AA%E7%94%B3%E9%85%89%E6%88%8C%E4%BA%A5%3F&display=swap" rel="stylesheet" />
   <style>
     /* GDG 브랜드 컬러 */
     :root {
@@ -78,6 +79,12 @@
     }
     input::placeholder { color: rgb(240 240 240 / 0.4); }
     input:focus { border-color: var(--accent); }
+    input:disabled { opacity: 0.4; }
+    input[type='date'], input[type='time'] { color-scheme: dark; min-height: 52px; width: 100%; }
+    label.field { display: grid; gap: 6px; font-size: 13px; color: var(--muted); }
+    .row { display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: end; }
+    .check { display: flex; align-items: center; gap: 6px; padding-bottom: 15px; font-size: 14px; color: var(--muted); white-space: nowrap; cursor: pointer; }
+    .check input { width: 18px; height: 18px; accent-color: var(--accent); }
     button {
       font: inherit;
       font-size: 16px;
@@ -138,6 +145,13 @@
     .name { font-size: 26px; font-weight: 700; line-height: 1.15; letter-spacing: -0.3px; }
     .class { color: var(--muted); font-size: 14px; margin-top: 2px; }
 
+    .pillars { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 22px; }
+    .pillar { display: grid; justify-items: center; padding: 8px 0 7px; border-radius: 12px; background: rgb(240 240 240 / 0.06); }
+    .pillar small { font-size: 11px; color: var(--muted); }
+    .pillar b { font-family: 'Noto Serif KR', serif; font-size: 26px; font-weight: 700; line-height: 1.04; }
+    .pillar.unknown b { color: rgb(240 240 240 / 0.25); }
+    .wood { color: #5cdb6d; } .fire { color: #ff6b5c; } .earth { color: #ffd427; } .metal { color: #f0f0f0; } .water { color: #57caff; }
+
     .stats { position: relative; display: grid; gap: 11px; margin-bottom: 6px; }
     .stat { display: grid; grid-template-columns: 82px 1fr 30px; gap: 10px; align-items: center; font-size: 13px; }
     .stat span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -187,35 +201,45 @@
       <div class="glyphs" aria-hidden="true">
         <span style="color:var(--blue-500)">{</span><span style="color:var(--red-500)">}</span><span style="color:var(--yellow-600)">/</span><span style="color:var(--green-500)">/</span><span style="color:var(--halftone-red)">;</span>
       </div>
-      <p>Gemini가 만들어 주는 나만의 개발자 캐릭터 카드</p>
+      <p>Gemini 도사가 봐 주는 개발자 신년운세</p>
     </header>
 
     <form id="form">
       <input id="name" placeholder="이름 또는 닉네임" maxlength="30" autocomplete="off" required />
-      <input id="interests" placeholder="관심사 (예: Flutter, 쿠버네티스, 커피)" maxlength="100" autocomplete="off" />
-      <button id="submit" type="submit">카드 뽑기</button>
+      <label class="field">생년월일 (양력)
+        <input id="birth" type="date" min="1920-01-01" max="2026-12-31" required />
+      </label>
+      <div class="row">
+        <label class="field">태어난 시간
+          <input id="time" type="time" value="12:00" />
+        </label>
+        <label class="check"><input id="no-time" type="checkbox" />몰라요</label>
+      </div>
+      <input id="interests" placeholder="요즘 관심사나 고민 (예: 이직, Flutter)" maxlength="100" autocomplete="off" />
+      <button id="submit" type="submit">운세 보기</button>
     </form>
 
     <section class="card" id="card">
-      <svg class="frame" aria-hidden="true"><path id="frame-path" /></svg>
+      <svg class="frame" aria-hidden="true"><path data-f="frame" /></svg>
       <div class="tab" aria-hidden="true"><i></i><i></i><i></i></div>
 
       <div class="card-top">
-        <div class="emoji" id="c-emoji"></div>
+        <div class="emoji" data-f="emoji"></div>
         <div>
-          <div class="title" id="c-title"></div>
-          <div class="name" id="c-name"></div>
-          <div class="class" id="c-class"></div>
+          <div class="title" data-f="title"></div>
+          <div class="name" data-f="name"></div>
+          <div class="class" data-f="sub"></div>
         </div>
       </div>
-      <div class="stats" id="c-stats"></div>
+      <div class="pillars" data-f="pillars"></div>
+      <div class="stats" data-f="stats"></div>
       <div class="box">
-        <div class="label">SKILL</div>
-        <div id="c-skill"></div>
+        <div class="label" data-f="fortune-label"></div>
+        <div data-f="fortune"></div>
       </div>
       <div class="box">
-        <div class="label">MOTTO</div>
-        <div id="c-motto"></div>
+        <div class="label">개운 처방</div>
+        <div data-f="lucky"></div>
       </div>
       <div class="warn" id="c-warn"></div>
 
@@ -232,44 +256,19 @@
     <footer id="info"></footer>
   </main>
 
+  <script src="/assets/card.js"></script>
   <script src="/assets/story.js"></script>
   <script>
     const $ = (id) => document.getElementById(id);
-
-    // 카드 테두리: 왼쪽 위, 오른쪽 아래가 파인 GDG 템플릿 형태
-    function framePath(w, h, tw, th, bw, bh, r) {
-      const s = 0.75; // stroke 두께의 절반
-      const L = s, T = s, R = w - s, B = h - s;
-      return [
-        `M ${tw + r} ${T}`,
-        `H ${R - r}`, `A ${r} ${r} 0 0 1 ${R} ${T + r}`,
-        `V ${B - bh - r}`, `A ${r} ${r} 0 0 1 ${R - r} ${B - bh}`,
-        `H ${R - bw + r}`, `A ${r} ${r} 0 0 0 ${R - bw} ${B - bh + r}`,
-        `V ${B - r}`, `A ${r} ${r} 0 0 1 ${R - bw - r} ${B}`,
-        `H ${L + r}`, `A ${r} ${r} 0 0 1 ${L} ${B - r}`,
-        `V ${th + r}`, `A ${r} ${r} 0 0 1 ${L + r} ${th}`,
-        `H ${tw - r}`, `A ${r} ${r} 0 0 0 ${tw} ${th - r}`,
-        `V ${T + r}`, `A ${r} ${r} 0 0 1 ${tw + r} ${T}`,
-        'Z',
-      ].join(' ');
-    }
     const card = $('card');
-    function drawFrame() {
-      const { width: w, height: h } = card.getBoundingClientRect();
-      if (!w || !h) return;
-      const css = getComputedStyle(card);
-      const px = (v) => parseFloat(css.getPropertyValue(v));
-      $('frame-path').setAttribute(
-        'd',
-        framePath(w, h, px('--tab-w'), px('--tab-h'), px('--foot-w'), px('--foot-h'), 14),
-      );
-    }
-    new ResizeObserver(drawFrame).observe(card);
+    DevConCard.attach(card);
+    $('no-time').addEventListener('change', (e) => { $('time').disabled = e.target.checked; });
 
     fetch('/api/info')
       .then((r) => r.json())
       .then((info) => {
         document.documentElement.dataset.theme = info.theme;
+        document.title = `DevCon ${info.year} 신년운세`;
         const footer = $('info');
         for (const [label, value] of [['service', info.service], ['revision', info.revision]]) {
           const div = document.createElement('div');
@@ -285,12 +284,17 @@
       e.preventDefault();
       const btn = $('submit');
       btn.disabled = true;
-      btn.textContent = 'Gemini가 고민 중…';
+      btn.textContent = '도사가 사주를 펼쳐 보는 중…';
       try {
-        const res = await fetch('/api/card', {
+        const res = await fetch('/api/fortune', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ name: $('name').value, interests: $('interests').value }),
+          body: JSON.stringify({
+            name: $('name').value,
+            birth: $('birth').value,
+            time: $('no-time').checked ? '' : $('time').value,
+            interests: $('interests').value,
+          }),
         });
         const data = await res.json();
         if (!res.ok) throw new Error(data.error || '요청 실패');
@@ -299,7 +303,7 @@
         alert(err.message);
       } finally {
         btn.disabled = false;
-        btn.textContent = '다시 뽑기';
+        btn.textContent = '다시 보기';
       }
     });
 
@@ -312,50 +316,17 @@
       }
     });
 
-    function render({ name, card: c, source, error }) {
-      $('c-emoji').textContent = c.emoji;
-      $('c-title').textContent = c.title;
-      $('c-name').textContent = name;
-      $('c-class').textContent = c.className;
-      $('c-skill').textContent = c.skill;
-      $('c-motto').textContent = '“' + c.motto + '”';
+    function render({ name, year, saju, card: c, source, error }) {
+      DevConCard.render(card, { name, saju, card: c, year });
       $('c-warn').textContent = source === 'fallback'
         ? '⚠️ Gemini 연결 실패로 기본 카드를 보여줘요 — ' + error
         : '';
-
-      const stats = $('c-stats');
-      stats.innerHTML = '';
-      const fills = [];
-      for (const s of c.stats) {
-        const row = document.createElement('div');
-        row.className = 'stat';
-        const label = document.createElement('span');
-        label.textContent = s.name;
-        const bar = document.createElement('div');
-        bar.className = 'bar';
-        const fill = document.createElement('div');
-        bar.append(fill);
-        const value = document.createElement('b');
-        value.textContent = s.value;
-        row.append(label, bar, value);
-        stats.append(row);
-        fills.push([fill, s.value]);
-      }
-
-      card.classList.remove('show');
-      void card.offsetWidth;
-      card.classList.add('show');
-      drawFrame();
-      requestAnimationFrame(() => requestAnimationFrame(() => {
-        for (const [fill, v] of fills) fill.style.width = v + '%';
-      }));
-      card.scrollIntoView({ behavior: 'smooth', block: 'start' });
 
       const save = $('save');
       save.classList.add('show');
       save.disabled = true;
       story = DevConStory.prepare({
-        name, card: c, pill: 'Cloud Run 핸즈온', foot: 'DevCon · Cloud Run', logoSrc: '/assets/gdg-logo-color.svg',
+        name, saju, card: c, year, pill: 'Cloud Run 핸즈온', foot: 'DevCon · Cloud Run', logoSrc: '/assets/gdg-logo-color.svg',
       });
       story.finally(() => { save.disabled = false; }).catch(() => {});
     }

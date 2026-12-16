@@ -1,21 +1,38 @@
-// 보너스 2: STYLE을 바꾸고 다시 배포 ('조선시대 무협지', '우주 SF 함대', 'K-드라마 등장인물' 등)
-export const STYLE = '판타지 RPG';
+// 보너스 2: TONE을 바꾸고 다시 배포 ('조선시대 궁중 점술가', '팩트 폭격하는 15년 차 시니어 개발자', '무심한 고양이 점쟁이' 등)
+export const TONE = '다정한 동네 철학관 도사';
 
-export function buildPrompt(name: string, interests: string): string {
+export interface PromptInput {
+  name: string;
+  birth: string;
+  sajuText: string;
+  interests: string;
+  year: number;
+  yearHan: string;
+}
+
+// 2026-devcon-handson-site 저장소의 public/lite.js buildPrompt와 동일하게 유지
+export function buildPrompt({ name, birth, sajuText, interests, year, yearHan }: PromptInput): string {
   return [
-    `당신은 GDG 행사 부스의 재치있는 캐릭터 카드 작가입니다.`,
-    `아래 개발자를 "${STYLE}" 세계관의 캐릭터로 소개하는 카드를 만들어 주세요.`,
+    `당신은 GDG DevCon 부스에서 개발자들의 신년운세를 봐 주는 "${TONE}"입니다. 그 말투로 써 주세요.`,
+    `아래 사주로 ${year}년 ${yearHan}년 신년운세 카드를 만들어 주세요.`,
     ``,
     `- 이름: ${name}`,
-    `- 관심사: ${interests || '(알려주지 않음, 자유롭게 상상)'}`,
+    `- 출생: ${birth} (양력)`,
+    sajuText,
+    `- 요즘 관심사나 고민: ${interests || '(알려주지 않음)'}`,
+    ``,
+    `사주팔자는 앱이 계산한 값이니 다시 계산하지 말고 그대로 쓰세요. 시주가 모름이면 시주 없이 봐 주세요.`,
+    `일간의 오행과 ${year}년 ${yearHan}년의 오행이 어떻게 만나는지를 풀이의 근거로 삼으세요.`,
     ``,
     `규칙:`,
-    `- 모든 텍스트는 한국어, 유쾌하고 긍정적인 톤`,
-    `- title: 이름 앞에 붙는 칭호 (15자 이내)`,
-    `- className: 세계관에 맞는 직업 (관심사 기술을 반영, 12자 이내)`,
-    `- emoji: 캐릭터를 나타내는 이모지 1개`,
-    `- stats: 관심사와 관련된 능력치 4개, 각 value는 40~99`,
-    `- skill: 필살기 이름과 한 줄 설명 (50자 이내)`,
-    `- motto: 캐릭터의 좌우명 (40자 이내)`,
+    `- 모든 텍스트는 한국어. 재미있고 따뜻하게, 겁주는 말은 빼고`,
+    `- 명리 용어는 꼭 필요한 것만, 쉬운 말로 풀어서`,
+    `- 건강·투자에 대해 단정하지 말 것`,
+    `- title: 일간과 ${year}년 기운을 엮은 칭호 (예: "불씨를 만난 큰 나무", 15자 이내)`,
+    `- keyword: ${year}년을 한 단어로 (8자 이내)`,
+    `- emoji: 운세를 나타내는 이모지 1개`,
+    `- scores: 총운, 개발운, 재물운, 인연운 순서로 4개, 각 value는 50~99`,
+    `- fortune: ${year}년 총운. 사주 근거 한 가지를 쉬운 말로 넣어서 (90자 이내)`,
+    `- lucky: 개운 처방. 행운의 기술 스택·습관·색 등 개발자다운 것으로 (50자 이내)`,
   ].join('\n');
 }

@@ -1,4 +1,4 @@
-# Gemini 캐릭터 카드를 Cloud Run에 배포하기
+# Gemini 신년운세를 Cloud Run에 배포하기
 
 <walkthrough-tutorial-duration duration="15"></walkthrough-tutorial-duration>
 
@@ -9,7 +9,7 @@ GDG 부스에 오신 걸 환영해요! 👋
 이번 핸즈온에서는 **명령어 한 줄로** TypeScript 웹앱을 Cloud Run에 배포하고,
 **API 키 없이** Gemini를 호출하는 서버를 만들어 봅니다.
 
-**만들게 될 것:** 이름과 관심사를 입력하면 Gemini가 나만의 개발자 캐릭터 카드를 만들어 주는 웹페이지
+**만들게 될 것:** 생년월일을 넣으면 사주를 계산하고, Gemini가 새해 신년운세 카드를 써 주는 웹페이지
 
 **배우는 것:**
 - Cloud Run 소스 배포 (Dockerfile 없이!)
@@ -45,7 +45,7 @@ GDG 부스에 오신 걸 환영해요! 👋
 3. 기본 리전을 서울(`asia-northeast3`)로 설정하고 이미지 저장소 준비
 4. Cloud Run이 쓰는 **서비스 계정**에 Gemini(Vertex AI) 호출 권한 부여
 
-1~2분 정도 걸려요. ☕ 기다리는 동안 <walkthrough-editor-open-file filePath="src/card.ts">src/card.ts</walkthrough-editor-open-file>를 열어서
+1~2분 정도 걸려요. ☕ 기다리는 동안 <walkthrough-editor-open-file filePath="src/fortune.ts">src/fortune.ts</walkthrough-editor-open-file>를 열어서
 Gemini를 호출하는 코드를 구경해 보세요. **API 키가 어디에도 없다**는 점에 주목!
 
 ## 배포하기 🚀
@@ -64,15 +64,16 @@ gcloud run deploy my-card --source . --allow-unauthenticated
 
 2~3분 뒤 `Service URL: https://my-card-...run.app` 이 나오면 성공!
 
-## 내 카드 뽑기 🎴
+## 내 신년운세 보기 🔮
 
 출력된 **Service URL**을 휴대폰이나 브라우저로 열어보세요.
 
-이름과 관심사를 입력하고 **카드 뽑기**를 누르면 Gemini가 카드를 만들어 줘요.
+이름과 생년월일을 넣고 **운세 보기**를 누르면 Gemini 도사가 운세 카드를 써 줘요.
+태어난 시간을 모르면 **몰라요**를 체크하세요.
 
 카드 아래쪽에 표시되는 `revision` 값을 기억해 두세요. 다음 단계에서 씁니다!
 
-> ⚠️ 노란색 경고와 함께 🥚 기본 카드가 나온다면 Gemini 호출이 실패한 것이에요.
+> ⚠️ 노란색 경고와 함께 🔮 기본 카드가 나온다면 Gemini 호출이 실패한 것이에요.
 > 부스 스태프에게 화면을 보여주세요!
 
 **축하해요! 🎉 Cloud Run에 AI 서비스를 배포했어요.**
@@ -101,13 +102,13 @@ gcloud run services update-traffic my-card --to-revisions <이전-리비전>=50,
 
 새로고침을 여러 번 해보세요. 파랑과 초록이 번갈아 나오나요? 이게 바로 **카나리 배포**의 원리예요.
 
-## 보너스 2: 세계관 바꿔서 재배포
+## 보너스 2: 도사 바꿔서 재배포
 
-캐릭터 카드의 세계관을 바꿔봅시다.
-<walkthrough-editor-open-file filePath="src/prompt.ts">src/prompt.ts</walkthrough-editor-open-file>를 열고 `STYLE` 값을 바꿔보세요.
+운세를 봐 주는 도사의 말투를 바꿔봅시다.
+<walkthrough-editor-open-file filePath="src/prompt.ts">src/prompt.ts</walkthrough-editor-open-file>를 열고 `TONE` 값을 바꿔보세요.
 
 ```ts
-export const STYLE = '조선시대 무협지';
+export const TONE = '조선시대 궁중 점술가';
 ```
 
 저장한 뒤 다시 배포합니다 (이번엔 빌드가 포함돼요):
@@ -141,7 +142,7 @@ gcloud run services update my-card \
   --service-account card-runner@<walkthrough-project-id/>.iam.gserviceaccount.com
 ```
 
-카드가 여전히 잘 나오면 성공! 앱 코드는 한 줄도 안 바꿨는데 실행 신원이 바뀌었어요.
+운세가 여전히 잘 나오면 성공! 앱 코드는 한 줄도 안 바꿨는데 실행 신원이 바뀌었어요.
 
 ## 마무리
 

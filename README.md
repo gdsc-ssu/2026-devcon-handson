@@ -1,6 +1,6 @@
-# DevCon Cloud 핸즈온: Gemini 캐릭터 카드
+# DevCon Cloud 핸즈온: Gemini 신년운세
 
-이름과 관심사를 입력하면 Gemini가 나만의 개발자 캐릭터 카드를 만들어 주는 웹앱을
+생년월일로 사주를 계산하고 Gemini가 새해 신년운세 카드를 써 주는 웹앱을
 Google Cloud에 직접 배포해 보는 핸즈온입니다.
 
 [![Open in Cloud Shell](https://gstatic.com/cloudssh/images/open-btn.svg)](https://shell.cloud.google.com/cloudshell/editor?cloudshell_git_repo=https://github.com/gdsc-ssu/2026-devcon-handson&cloudshell_tutorial=tutorial.md&show=ide%2Cterminal)
@@ -18,7 +18,7 @@ Google Cloud에 직접 배포해 보는 핸즈온입니다.
 
 | 코스 | 시간 | 내용 |
 |---|---|---|
-| **Lite** | 약 5분 | 내 프로젝트에서 Gemini API 키를 만들고, [Lite 페이지](https://2026-devcon.gdgocsoongsil.com/lite.html)에서 그 키로 카드 생성 |
+| **Lite** | 약 5분 | Cloud 콘솔에서 Gemini API 키를 만들고, [Lite 페이지](https://2026-devcon.gdgocsoongsil.com/lite.html)에서 그 키로 운세 보기 |
 | **Full** | 약 15분 | Cloud Shell에서 명령어 두 줄로 Cloud Run에 배포하고, API 키 없이 Vertex AI Gemini 호출 |
 
 Full 코스는 위의 **Open in Cloud Shell** 버튼을 누르면 오른쪽에 튜토리얼이 열립니다.
@@ -36,13 +36,14 @@ gcloud run deploy my-card --source . --allow-unauthenticated
 ./cleanup.sh
 ```
 
-Lite 코스만 했다면 AI Studio에서 만든 API 키를 삭제하거나, 콘솔에서 프로젝트를 종료하면 됩니다.
+Lite 코스만 했다면 Cloud 콘솔 Gemini Platform → API 키 화면에서 키를 삭제하거나, 콘솔에서 프로젝트를 종료하면 됩니다.
 
 ## 구조
 
 ```
-src/            Express 서버 + Vertex AI Gemini 호출 (src/prompt.ts의 STYLE로 세계관 변경)
-public/         카드 UI
+src/            Express 서버, 사주 계산(saju.ts), Vertex AI Gemini 호출(fortune.ts)
+                src/prompt.ts의 TONE으로 도사 말투 변경
+public/         운세 카드 UI
 setup.sh        결제 계정 확인, API 활성화, 배포 준비
 cleanup.sh      프로젝트 삭제 또는 실습 리소스만 삭제
 tutorial.md     Cloud Shell 튜토리얼
