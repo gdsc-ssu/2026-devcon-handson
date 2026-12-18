@@ -22,7 +22,8 @@
   const field = (el, name) => el.querySelector(`[data-f="${name}"]`);
 
   function drawFrame(el) {
-    const { width: w, height: h } = el.getBoundingClientRect();
+    // getBoundingClientRect는 등장 애니메이션(scale) 중의 줄어든 크기를 돌려주므로 레이아웃 크기를 쓴다
+    const w = el.offsetWidth, h = el.offsetHeight;
     if (!w || !h) return;
     const css = getComputedStyle(el);
     const px = (v) => parseFloat(css.getPropertyValue(v));
