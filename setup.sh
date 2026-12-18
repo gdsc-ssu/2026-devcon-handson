@@ -2,6 +2,8 @@
 # 실습 준비: 결제 계정 확인, API 활성화, 배포용 저장소/권한 설정
 # 사용법: ./setup.sh <PROJECT_ID>  (재실행해도 됨)
 set -euo pipefail
+# gcloud가 출력이 숨겨진 상태로 y/N 질문을 띄우고 멈추지 않도록 모든 확인 프롬프트를 끈다
+export CLOUDSDK_CORE_DISABLE_PROMPTS=1
 
 REGION="${REGION:-asia-northeast3}"
 REPO="cloud-run-source-deploy" # run deploy --source 기본 저장소
@@ -30,23 +32,35 @@ retry() {
 }
 
 echo "▶ 1/4 결제 계정 확인"
-gcloud services enable cloudbilling.googleapis.com --project "${PROJECT_ID}" >/dev/null 2>&1 || true
-BILLING_ACCOUNT="$(gcloud billing projects describe "${PROJECT_ID}" --format='value(billingAccountName)' 2>/dev/null || true)"
+echo "   Cloud Billing API 켜는 중… (처음엔 30초쯤 걸려요)"
+timeout 120 gcloud services enable cloudbilling.googleapis.com --project "${PROJECT_ID}" </dev/null >/dev/null 2>&1 || true
+BILLING_ERR="$(mktemp)"
+BILLING_ACCOUNT="$(timeout 60 gcloud billing projects describe "${PROJECT_ID}" --format='value(billingAccountName)' </dev/null 2>"${BILLING_ERR}")" || {
+  echo "⚠️  결제 계정 정보를 읽지 못했어요. 결제 계정 확인은 건너뛰고 계속할게요."
+  echo "   크레딧 결제 계정이 연결됐는지 여기서 직접 확인해 주세요:"
+  echo "   https://console.cloud.google.com/billing/linkedaccount?project=${PROJECT_ID}"
+  sed 's/^/   | /' "${BILLING_ERR}" | head -3
+  BILLING_ACCOUNT="unknown"
+}
+rm -f "${BILLING_ERR}"
 if [[ -z "${BILLING_ACCOUNT}" ]]; then
   echo "❌ 이 프로젝트에 결제 계정이 연결되어 있지 않아요."
   echo "   DevCon 크레딧을 등록한 결제 계정을 연결해 주세요:"
   echo "   https://console.cloud.google.com/billing/linkedaccount?project=${PROJECT_ID}"
   exit 1
 fi
-BILLING_ID="${BILLING_ACCOUNT#billingAccounts/}"
-BILLING_NAME="$(gcloud billing accounts describe "${BILLING_ID}" --format='value(displayName)' 2>/dev/null || echo '(이름 확인 불가)')"
-echo "   💳 연결된 결제 계정: ${BILLING_NAME} (${BILLING_ID})"
-echo "   크레딧 잔액 확인: https://console.cloud.google.com/billing/${BILLING_ID}/credits"
-if [[ -t 0 && -z "${SKIP_BILLING_CONFIRM:-}" ]]; then
-  read -r -p "   DevCon 크레딧을 등록한 결제 계정이 맞나요? [Y/n] " answer
-  if [[ "${answer:-Y}" =~ ^[Nn] ]]; then
-    echo "   위 링크에서 결제 계정을 크레딧 결제 계정으로 바꾼 뒤 다시 실행하세요."
-    exit 1
+if [[ "${BILLING_ACCOUNT}" != "unknown" ]]; then
+  BILLING_ID="${BILLING_ACCOUNT#billingAccounts/}"
+  BILLING_NAME="$(timeout 30 gcloud billing accounts describe "${BILLING_ID}" --format='value(displayName)' </dev/null 2>/dev/null || echo '(이름 확인 불가)')"
+  echo "   💳 연결된 결제 계정: ${BILLING_NAME} (${BILLING_ID})"
+  echo "   크레딧 잔액 확인: https://console.cloud.google.com/billing/${BILLING_ID}/credits"
+  if [[ -t 0 && -z "${SKIP_BILLING_CONFIRM:-}" ]]; then
+    read -r -p "   DevCon 크레딧을 등록한 결제 계정이 맞나요? [Y/n] " answer
+    if [[ "${answer:-Y}" =~ ^[Nn] ]]; then
+      echo "   결제 계정 변경: https://console.cloud.google.com/billing/linkedaccount?project=${PROJECT_ID}"
+      echo "   크레딧 결제 계정으로 바꾼 뒤 다시 실행하세요."
+      exit 1
+    fi
   fi
 fi
 
